@@ -60,11 +60,14 @@ test('--check fails on drift and passes again once regenerated', () => {
   assert.equal(run([BUILD, '--check']).status, 0);
 });
 
-test('package.json is a private DSH bundle manifest', () => {
+test('package.json is a publishable DSH bundle manifest', () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.private, true);
+  assert.notEqual(pkg.private, true, 'the package must be publishable: npm rejects private packages');
   assert.equal(pkg.name, 'dsh-footgun-guard');
+  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
+  assert.equal(pkg.publishConfig.access, 'public');
   assert.ok(existsSync(join(ROOT, 'icon.svg')), 'missing icon.svg');
   assert.ok(existsSync(join(ROOT, 'locale', 'en.json')), 'missing locale/en.json');
   assert.ok(existsSync(join(ROOT, 'locale', 'zh.json')), 'missing locale/zh.json');

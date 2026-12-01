@@ -29,6 +29,8 @@ DSH **Plugins** 页 → **Add plugin** → 选本目录（或 `plugin_manager` `
 
 本地开发时也可以直接把本目录 link 进 profile 的 `node_modules` 并在 `package.json` 的 `dsh.profile.bundles` 里加上 `dsh-footgun-guard`。
 
+发布到 npm 后（本文档写作时尚未发布），`install_bundle` 的 target 可以只写包名 `dsh-footgun-guard`。
+
 ### 配置
 
 在 profile 的 `cordis.patch.yml` 里覆盖插件行（patch 整体替换 `config`，要写全）：
@@ -156,6 +158,8 @@ Not a checklist of reminders but a four-layer guard — **machine-checkable patt
 DSH **Plugins** → **Add plugin** → pick this directory (or `plugin_manager` `install_bundle` with its absolute path). Afterwards the `footgun-guard` skill appears in the session catalog, and edits made with `write` / `edit` / `apply_patch` / `str_replace_editor` get findings fed back automatically.
 
 For local development you can also link this directory into the profile's `node_modules` and add `dsh-footgun-guard` to `dsh.profile.bundles`.
+
+Once published to npm (not yet at the time of writing), `install_bundle` accepts the bare package name `dsh-footgun-guard` as its target.
 
 ### Configuration
 

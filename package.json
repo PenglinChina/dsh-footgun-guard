@@ -1,17 +1,23 @@
 {
   "name": "dsh-footgun-guard",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "GuardList guard as a DSH plugin: bundles the 80-item skill, flags footguns after edits, and can gate writes.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PenglinChina/dsh-footgun-guard.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "bin": {
-    "footgun": "./src/cli.js"
+    "footgun": "src/cli.js"
   },
   "files": [
     "index.js",
