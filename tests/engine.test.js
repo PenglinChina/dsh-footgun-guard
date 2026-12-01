@@ -96,10 +96,12 @@ test('matches spans lines and reports the start line', () => {
 });
 
 test('config ignores honour simple globs', () => {
-  const config = { root: 'F:/proj', ignoreFiles: ['**/generated/**', 'tests/*.py'] };
-  assert.equal(isIgnoredFile(config, 'F:/proj/src/generated/a.js'), true);
-  assert.equal(isIgnoredFile(config, 'F:/proj/tests/x.py'), true);
-  assert.equal(isIgnoredFile(config, 'F:/proj/src/x.py'), false);
+  // 用平台自带的绝对路径，避免写死盘符：Linux 上 'F:/proj' 不是绝对路径。
+  const root = join(tmpdir(), 'fg-globs');
+  const config = { root, ignoreFiles: ['**/generated/**', 'tests/*.py'] };
+  assert.equal(isIgnoredFile(config, join(root, 'src', 'generated', 'a.js')), true);
+  assert.equal(isIgnoredFile(config, join(root, 'tests', 'x.py')), true);
+  assert.equal(isIgnoredFile(config, join(root, 'src', 'x.py')), false);
 });
 
 test('findProjectRoot returns a directory that exists', () => {
@@ -142,7 +144,8 @@ test('decodeText reads BOM-tagged UTF-16 and strips a UTF-8 BOM', () => {
 });
 
 test('isIgnoredFile treats a wrong-typed ignoreFiles as "ignore nothing"', () => {
-  assert.equal(isIgnoredFile({ root: 'F:/proj', ignoreFiles: 'src' }, 'F:/proj/src/x.py'), false);
+  const root = join(tmpdir(), 'fg-proj');
+  assert.equal(isIgnoredFile({ root, ignoreFiles: 'src' }, join(root, 'src', 'x.py')), false);
 });
 
 test('loadConfig reports malformed JSON instead of throwing', () => {
