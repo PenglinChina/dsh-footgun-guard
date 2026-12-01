@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FootgunGuard",
+    "description": "GuardList guard: bundles the 80 known footguns as a skill, flags them after edits, and optionally blocks writes that still contain error-level findings.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "dsh-footgun-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GuardList guard as a DSH plugin: bundles the 80-item skill, flags footguns after edits, and can gate writes.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "bin": {
+    "footgun": "./src/cli.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "src",
+    "skill",
+    "GuardList_cn.txt",
+    "GuardList_en.txt",
+    "fixtures",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "docs": "node scripts/gen-docs.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "node src/cli.js detect fixtures",
+    "selfcheck": "node src/cli.js detect src"
+  },
+  "keywords": [
+    "footgun",
+    "dsh",
+    "plugin",
+    "lint",
+    "static-analysis",
+    "skill",
+    "guardrail"
+  ]
+}

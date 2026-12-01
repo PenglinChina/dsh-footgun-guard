@@ -1,0 +1,9 @@
+# FootgunGuard bundle layer. Installed by adding this directory as a plugin;
+# the row below mounts the plugin. Override `config` from the profile's own
+# cordis.patch.yml when a deployment needs the gate on (a patch replaces the
+# whole config value, so restate every key).
+- insert:
+    - id: footgun-guard
+      name: 'dsh-footgun-guard'
+      config:
+        gate: false

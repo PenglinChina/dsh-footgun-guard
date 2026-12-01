@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FootgunGuard shield">
+  <defs>
+    <linearGradient id="fg-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 56 13v17c0 15.5-9.4 24.6-24 30C17.4 54.6 8 45.5 8 30V13Z" fill="url(#fg-shield)"/>
+  <path d="M32 4 56 13v17c0 15.5-9.4 24.6-24 30C17.4 54.6 8 45.5 8 30V13Z" fill="none" stroke="#0f172a" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M32 17v17" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="32" cy="45" r="4" fill="#0f172a"/>
+</svg>

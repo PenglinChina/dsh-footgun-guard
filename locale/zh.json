@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FootgunGuard 守卫",
+    "description": "GuardList 守卫：把 80 条已知 footgun 打包成技能注入会话，编辑代码后自动扫描并回灌发现，可选拦截仍含 error 级问题的写入。",
+    "detail": "docs/DETAIL.md"
+  }
+}
