@@ -19,5 +19,14 @@ if (!files.length) {
   process.exit(1);
 }
 
-const result = spawnSync(process.execPath, ['--test', ...files], { cwd: ROOT, stdio: 'inherit' });
-process.exit(result.status === null ? 1 : result.status);
+const result = { failed: 0 };
+// 逐个文件串行跑，而不是一次 `node --test <全部文件>`：
+// 后者会并行执行测试文件，而 build.test.js 会重写 skill/bundle/，
+// 与其它文件对同一批文件的读取/复制会撞车（Windows 上是 EBUSY，
+// Linux 上可能读到写了一半的文件）。串行最确定，也不依赖
+// Node 版本是否支持 --test-concurrency。
+for (const file of files) {
+  const run = spawnSync(process.execPath, ['--test', file], { cwd: ROOT, stdio: 'inherit' });
+  if (run.status === null || run.status !== 0) result.failed += 1;
+}
+process.exit(result.failed ? 1 : 0);

@@ -130,6 +130,8 @@ function main() {
       else if (readFileSync(path, 'utf8') !== content) drift.push(`stale    ${rel}`);
       continue;
     }
+    // 内容没变就不写：避免无意义的 mtime 抖动，也减少与并发读取的撞车。
+    if (existsSync(path) && readFileSync(path, 'utf8') === content) continue;
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content, 'utf8');
   }
